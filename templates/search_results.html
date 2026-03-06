@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Search Results</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        
+        .wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        
+        .searchbox,
+        .result {
+            border: 1px solid #ddd;
+            border-radius: 12px;
+            padding: 16px;
+            margin-bottom: 16px;
+        }
+        
+        .result {
+            background: #fafafa;
+        }
+        
+        .header {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+        
+        .kv {
+            line-height: 1.6;
+        }
+        
+        .kv .row {
+            margin-bottom: 4px;
+        }
+        
+        .label {
+            font-weight: 600;
+            display: inline-block;
+            min-width: 180px;
+        }
+        
+        .muted {
+            color: #666;
+        }
+        
+        .actions {
+            margin-top: 16px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        button,
+        a.btn {
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            text-decoration: none;
+            background: #fff;
+            cursor: pointer;
+        }
+        
+        a.btn {
+            display: inline-block;
+        }
+        
+        .nores {
+            padding: 12px;
+            color: #444;
+        }
+        
+        .pill {
+            display: inline-block;
+            padding: 4px 8px;
+            background: #eee;
+            border-radius: 999px;
+            margin-right: 6px;
+            font-size: 12px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <h2>Search LIC Records</h2>
+
+        <!-- Quick refine search bar -->
+        <div class="searchbox">
+            <form action="/search_results" method="get">
+                <div style="display:flex; gap:10px; flex-wrap: wrap;">
+                    <div style="flex:1 1 240px;">
+                        <label>Folio No.</label>
+                        <input type="text" name="folio_no" value="{{ query.folio_no }}">
+                    </div>
+                    <div style="flex:1 1 240px;">
+                        <label>Policy No.</label>
+                        <input type="text" name="policy_no" value="{{ query.policy_no }}">
+                    </div>
+                    <div style="flex:1 1 240px;">
+                        <label>Full Name</label>
+                        <input type="text" name="full_name" value="{{ query.full_name }}">
+                    </div>
+                </div>
+                <div class="actions">
+                    <button type="submit">Search</button>
+                    <a class="btn" href="/search">Clear</a>
+                    <a class="btn" href="/">Add New Record</a>
+                </div>
+                <div style="margin-top:10px;">
+                    <span class="pill">Partial match</span>
+                    <span class="pill">Case-insensitive</span>
+                    <span class="pill">All fields shown</span>
+                </div>
+            </form>
+        </div>
+
+        {% if results|length == 0 %}
+        <div class="nores">No matching records found.</div>
+        {% else %}
+        <div class="muted">{{ results|length }} record(s) found.</div>
+        {% for r in results %}
+        <div class="result">
+            <div class="header">
+                {{ (r.get('full_name') or 'Unnamed') }} {% if r.get('policy_no') %} — Policy: {{ r.get('policy_no') }}{% endif %} {% if r.get('folio_no') %} — Folio: {{ r.get('folio_no') }}{% endif %}
+            </div>
+            <div class="kv">
+                {% for k, v in r.items() %} {% if v %}
+                <div class="row">
+                    <span class="label">{{ k.replace('_',' ')|title }}:</span>
+                    <span>{{ v }}</span>
+                </div>
+                {% endif %} {% endfor %}
+            </div>
+        </div>
+        {% endfor %} {% endif %}
+    </div>
+</body>
+
+</html>

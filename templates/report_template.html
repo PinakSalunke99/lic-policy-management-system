@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Customer Report</title>
+    <style>
+        body { 
+            font-family: 'Helvetica', 'Arial', sans-serif; 
+            font-size: 10pt; 
+            color: #333;
+        }
+        .container { 
+            width: 90%; 
+            margin: 0 auto;
+        }
+        h1 {
+            color: #1D4E9E;
+            border-bottom: 2px solid #1D4E9E;
+            padding-bottom: 5px;
+            font-size: 18pt;
+        }
+        h2 {
+            background-color: #1D4E9E;
+            color: white;
+            padding: 8px;
+            font-size: 12pt;
+            margin-top: 20px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        th, td {
+            border: 1px solid #ddd;
+            padding: 8px;
+            text-align: left;
+            vertical-align: top;
+        }
+        th {
+            background-color: #f4f4f4;
+            width: 30%;
+        }
+        /* Style for key-value pairs */
+        .kv-table th { font-weight: bold; }
+        .kv-table td { color: #111; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h1>LIC Customer Details</h1>
+        
+        <h2>Policy Holder: {{ (r.get('full_name') or 'Unnamed') }}</h2>
+        <table class="kv-table">
+            <tr>
+                <th>Policy No.</th>
+                <td>{{ r.get('policy_no') }}</td>
+            </tr>
+            <tr>
+                <th>Folio No.</th>
+                <td>{{ r.get('folio_no') }}</td>
+            </tr>
+            <tr>
+                <th>Date of Commencement (DOC)</th>
+                <td>{{ r.get('doc') }}</td>
+            </tr>
+            <tr>
+                <th>Plan / Term</th>
+                <td>{{ r.get('plan_term') }}</td>
+            </tr>
+            <tr>
+                <th>Premium Mode</th>
+                <td>{{ r.get('premium_mode') }}</td>
+            </tr>
+        </table>
+
+        <h2>Personal Details</h2>
+        <table class="kv-table">
+            <tr>
+                <th>Full Name</th>
+                <td>{{ r.get('full_name') }}</td>
+            </tr>
+            <tr>
+                <th>Guardian's Name</th>
+                <td>{{ r.get('guardian_name') }}</td>
+            </tr>
+            <tr>
+                <th>Address</th>
+                <td>{{ r.get('permanent_address') }}</td>
+            </tr>
+            <tr>
+                <th>Phone / Mobile</th>
+                <td>{{ r.get('phone') }}</td>
+            </tr>
+            <tr>
+                <th>Birth Date</th>
+                <td>{{ r.get('birth_date') }}</td>
+            </tr>
+             <tr>
+                <th>Age</th>
+                <td>{{ r.get('age') }}</td>
+            </tr>
+        </table>
+        
+        <h2>Bank & KYC</h2>
+        <table class="kv-table">
+            <tr>
+                <th>Email ID</th>
+                <td>{{ r.get('email_id') }}</td>
+            </tr>
+            <tr>
+                <th>Aadhaar No.</th>
+                <td>{{ r.get('aadhaar_no') }}</td>
+            </tr>
+            <tr>
+                <th>PAN No.</th>
+                <td>{{ r.get('pan_no') }}</td>
+            </tr>
+            <tr>
+                <th>Bank Name</th>
+                <td>{{ r.get('bank_name') }}</td>
+            </tr>
+            <tr>
+                <th>Bank Account No.</th>
+                <td>{{ r.get('bank_account_no') }}</td>
+            </tr>
+            <tr>
+                <th>IFSC Code</th>
+                <td>{{ r.get('ifsc_code') }}</td>
+            </tr>
+        </table>
+
+        <h2>Nominee Details</h2>
+        <table class="kv-table">
+            <tr>
+                <th>Nominee Name</th>
+                <td>{{ r.get('nominee_name') }}</td>
+            </tr>
+            <tr>
+                <th>Relation</th>
+                <td>{{ r.get('nominee_relation') }}</td>
+            </tr>
+            <tr>
+                <th>Age</th>
+                <td>{{ r.get('nominee_age') }}</td>
+            </tr>
+        </table>
+        
+        <h2>Other Details</h2>
+        <table class="kv-table">
+            {% for k, v in r.items() %}
+                {% if v and k not in ['index', 'full_name', 'policy_no', 'folio_no', 'doc', 'plan_term', 'premium_mode', 'guardian_name', 'permanent_address', 'phone', 'birth_date', 'age', 'email_id', 'aadhaar_no', 'pan_no', 'bank_name', 'bank_account_no', 'ifsc_code', 'nominee_name', 'nominee_relation', 'nominee_age'] %}
+                <tr>
+                    <th>{{ k.replace('_',' ')|title }}</th>
+                    <td>{{ v }}</td>
+                </tr>
+                {% endif %}
+            {% endfor %}
+        </table>
+
+    </div>
+</body>
+</html> 

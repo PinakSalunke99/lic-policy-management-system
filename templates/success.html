@@ -1,0 +1,115 @@
+
+
+    <!DOCTYPE html>
+    <html>
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Success - LIC Records</title>
+        <style>
+            /* Global Styles */
+            * {
+                margin: 0;
+                padding: 0;
+                box-sizing: border-box;
+            }
+            
+            body {
+                font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+                line-height: 1.6;
+                color: #2c3e50;
+                background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+                min-height: 100vh;
+                padding: 20px;
+                display: flex;
+                justify-content: center;
+                align-items: center;
+            }
+            
+            .container {
+                max-width: 600px;
+                background: white;
+                border-radius: 10px;
+                box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+                padding: 30px;
+                text-align: center;
+            }
+            
+            /* NEW: Logo style */
+            .logo {
+                display: block;
+                margin: 0 auto 15px auto;
+                max-width: 120px;
+            }
+
+            /* UPDATED: LIC Blue */
+            h2 {
+                color: #1D4E9E; 
+                margin-bottom: 20px;
+                font-size: 28px;
+            }
+            
+            /* UPDATED: LIC Blue */
+            .success-icon {
+                font-size: 48px;
+                color: #1D4E9E; 
+                margin-bottom: 20px;
+            }
+            
+            .actions {
+                margin-top: 25px;
+                display: flex;
+                gap: 12px;
+                justify-content: center;
+                flex-wrap: wrap;
+            }
+            
+            a {
+                padding: 12px 20px;
+                border-radius: 5px;
+                text-decoration: none;
+                font-size: 15px;
+                transition: all 0.3s;
+                font-weight: 500;
+            }
+            
+            /* UPDATED: LIC Saffron Button */
+            a.primary {
+                background: #FBC707;
+                color: #2c3e50;
+            }
+            
+            a.secondary {
+                background: #ecf0f1;
+                color: #2c3e50;
+                border: 1px solid #bdc3c7;
+            }
+            
+            a:hover {
+                transform: translateY(-2px);
+                box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+            }
+            
+            /* UPDATED: Darker Saffron */
+            a.primary:hover {
+                background: #e0b006;
+            }
+            
+            a.secondary:hover {
+                background: #dde4e6;
+            }
+        </style>
+    </head>
+    <body>
+        <div class="container">
+            <img src="https://upload.wikimedia.org/wikipedia/en/thumb/8/87/LIC_Logo.svg/1200px-LIC_Logo.svg.png" alt="LIC Logo" class="logo">
+            
+            <div class="success-icon">✓</div>
+            <h2>Data Saved Successfully!</h2>
+            <div class="actions">
+                <a class="primary" href="/">Add Another Record</a>
+                <a class="secondary" href="/search">Search Records</a>
+            </div>
+        </div>
+    </body>
+    </html>

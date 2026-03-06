@@ -1,0 +1,275 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search Results</title>
+    <style>
+        /* ... (All CSS is unchanged) ... */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .wrap {
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+        .logo {
+            display: block;
+            margin: 0 auto 15px auto;
+            max-width: 120px;
+        }
+        h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            border-bottom: 2px solid #1D4E9E; 
+            font-size: 28px;
+        }
+        .searchbox, .result {
+            border: 1px solid #e0e0e0;
+            border-radius: 8px;
+            padding: 20px;
+            margin-bottom: 20px;
+            background: white;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        .result {
+            background: #f9f9f9;
+        }
+        .header {
+            font-size: 18px;
+            font-weight: bold;
+            margin-bottom: 12px;
+            color: #2c3e50;
+            padding-bottom: 8px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+        }
+        .kv {
+            line-height: 1.8;
+            margin-top: 15px;
+        }
+        .kv .row {
+            margin-bottom: 6px;
+            display: flex;
+            flex-wrap: wrap;
+        }
+        .label {
+            font-weight: 600;
+            min-width: 180px;
+            color: #2c3e50;
+        }
+        /* NEW: Style for the signature image */
+        .signature-img {
+            max-width: 200px;
+            height: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            background: white;
+        }
+
+        .muted {
+            color: #7f8c8d;
+            margin-bottom: 15px;
+            font-style: italic;
+        }
+        .actions {
+            margin-top: 20px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        button, a.btn {
+            padding: 10px 16px;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s;
+            border: none;
+        }
+        button {
+            background: #FBC707;
+            color: #2c3e50;
+        }
+        button:hover {
+            background: #e0b006;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        a.btn {
+            background: #ecf0f1;
+            color: #2c3e50;
+            text-align: center;
+            border: 1px solid #bdc3c7;
+        }
+        a.btn:hover {
+            background: #dde4e6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        a.btn-download {
+            background: #1D4E9E;
+            color: white;
+            font-size: 13px;
+            padding: 6px 12px;
+            text-decoration: none;
+            border-radius: 4px;
+            transition: background 0.3s;
+        }
+        a.btn-download:hover {
+            background: #153a75;
+        }
+        
+        .nores {
+            padding: 20px;
+            color: #7f8c8d;
+            text-align: center;
+            background: white;
+            border-radius: 8px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+            font-style: italic;
+        }
+        .pill {
+            display: inline-block;
+            padding: 6px 12px;
+            background: #e8f0f9; 
+            color: #1D4E9E;     
+            border-radius: 20px;
+            margin-right: 8px;
+            margin-bottom: 8px;
+            font-size: 13px;
+            font-weight: 500;
+        }
+        form {
+            margin-bottom: 15px;
+        }
+        label {
+            display: block;
+            margin-bottom: 6px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 15px;
+            margin-bottom: 12px;
+            transition: border 0.3s;
+        }
+        input:focus {
+            border-color: #1D4E9E;
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(29, 78, 158, 0.2);
+        }
+        @media (max-width: 768px) {
+            .kv .row {
+                flex-direction: column;
+            }
+            .label {
+                min-width: 100%;
+                margin-bottom: 4px;
+            }
+            .actions {
+                flex-direction: column;
+            }
+            .searchbox > form > div {
+                flex-direction: column;
+            }
+            .header {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <img src="LIC_Logo.jpg" alt="LIC Logo" class="logo">
+        
+        <h2>Search LIC Records</h2>
+
+        <div class="searchbox">
+            <form action="/search_results" method="get">
+                <div style="display:flex; gap:12px; flex-wrap: wrap;">
+                    <div style="flex:1 1 240px;">
+                        <label>Folio No.</label>
+                        <input type="text" name="folio_no" value="{{ query.folio_no }}">
+                    </div>
+                    <div style="flex:1 1 240px;">
+                        <label>Policy No.</label>
+                        <input type="text" name="policy_no" value="{{ query.policy_no }}">
+                    </div>
+                    <div style="flex:1 1 240px;">
+                        <label>Full Name</label>
+                        <input type="text" name="full_name" value="{{ query.full_name }}">
+                    </div>
+                </div>
+                <div class.actions">
+                    <button type="submit">Search</button>
+                    <a class="btn" href="/search">Clear</a>
+                    <a class="btn" href="/">Add New Record</a>
+                </div>
+                <div style="margin-top:12px;">
+                    <span class="pill">Partial match</span>
+                    <span class="pill">Case-insensitive</span>
+                    <span class="pill">All fields shown</span>
+                </div>
+            </form>
+        </div>
+
+        {% if results|length == 0 %}
+        <div class="nores">No matching records found.</div>
+        {% else %}
+        <div class="muted">{{ results|length }} record(s) found.</div>
+        {% for r in results %}
+        <div class="result">
+            <div class="header">
+                <span>
+                    {{ (r.get('full_name') or 'Unnamed') }} {% if r.get('policy_no') %} — Policy: {{ r.get('policy_no') }}{% endif %} {% if r.get('folio_no') %} — Folio: {{ r.get('folio_no') }}{% endif %}
+                </span>
+                
+                <a href="/download/{{ r.get('index') }}" class="btn-download">Download PDF</a>
+            </div>
+            <div class="kv">
+                
+                {% for k, v in r.items() %} 
+                    {% if v and k != 'index' %}
+                <div class="row">
+                    <span class="label">{{ k.replace('_',' ')|title }}:</span>
+                    
+                    {% if k == 'signature_file' %}
+                    <span>
+                        <img src="/uploads/{{ v }}" alt="Signature" class="signature-img">
+                    </span>
+                    {% else %}
+                    <span>{{ v }}</span>
+                    {% endif %}
+                    
+                </div>
+                {% endif %} 
+                {% endfor %}
+                </div>
+        </div>
+        {% endfor %} {% endif %}
+    </div>
+</body>
+</html>

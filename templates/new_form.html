@@ -1,0 +1,369 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>LIC Agent Form</title>
+    <style>
+        /* ... (All CSS styles are unchanged) ... */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        td {
+            color: #1D4E9E; 
+        }
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        .logo {
+            display: block;
+            margin: 0 auto 15px auto;
+            max-width: 150px;
+        }
+        h2 {
+            text-align: center;
+            margin: 20px 0;
+            color: #2c3e50;
+            font-size: 28px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid #1D4E9E; 
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        h3 {
+            background-color: #1D4E9E; 
+            color: white;
+            padding: 10px 15px;
+            border-radius: 5px;
+            margin: 25px 0 15px 0;
+            font-size: 20px;
+            max-width: 1200px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        form {
+            max-width: 1200px;
+            margin: 0 auto;
+            background: #ffffff; 
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 25px;
+        }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+        td, th {
+            border: 1px solid #e0e0e0;
+            padding: 12px;
+            vertical-align: top;
+        }
+        tr:nth-child(even) {
+            background-color: #f9f9f9;
+        }
+        tr:hover {
+            background-color: #f1f8ff;
+        }
+        input, select, textarea {
+            width: 98%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-family: inherit;
+            font-size: 15px;
+            transition: border 0.3s;
+        }
+        input:focus, select:focus, textarea:focus {
+            border-color: #1D4E9E; 
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(29, 78, 158, 0.2); 
+        }
+        .section-title {
+            background-color: #e8f4fc;
+            font-weight: bold;
+            color: #2c3e50;
+        }
+        button {
+            background: #FBC707; 
+            color: #2c3e50; 
+            border: none;
+            padding: 12px 25px;
+            border-radius: 5px;
+            font-size: 16px;
+            cursor: pointer;
+            display: block;
+            margin: 20px auto;
+            transition: background 0.3s;
+            font-weight: bold;
+        }
+        button:hover {
+            background: #e0b006; 
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        @media (max-width: 768px) {
+            table {
+                display: block;
+                overflow-x: auto;
+            }
+            form {
+                padding: 15px;
+            }
+            input, select, textarea {
+                width: 100%;
+            }
+        }
+    </style>
+</head>
+<body>
+    
+    <img src="LIC_Logo.jpg" alt="LIC Logo" class="logo">
+
+    <h2>LIC Customer Data Entry Form</h2>
+    
+    <form action="/submit" method="POST" enctype="multipart/form-data">
+
+        <h3>Personal Details</h3>
+        <table>
+            <tr>
+                <td>फोलियो नं. / Folio No.</td>
+                <td><input type="text" name="folio_no"></td>
+                <td>पॉलिसी नं. / Policy No.</td>
+                <td><input type="text" name="policy_no"></td>
+            </tr>
+            <tr>
+                <td>संपूर्ण नाव / Full Name</td>
+                <td colspan="3"><input type="text" name="full_name"></td>
+            </tr>
+            <tr>
+                <td>वडिलांचे/पत्नीचे संपूर्ण नाव / Father's/Husband's Full Name</td>
+                <td colspan="3"><input type="text" name="guardian_name"></td>
+            </tr>
+            <tr>
+                <td>संपूर्ण / कायमचा पत्ता / Permanent Address</td>
+                <td colspan="3"><textarea name="permanent_address"></textarea></td>
+            </tr>
+            <tr>
+                <td>फो/मो. / Ph./Mob.</td>
+                <td><input type="text" name="phone"></td>
+                <td>नाते / Relation</td>
+                <td><input type="text" name="relation"></td>
+            </tr>
+            <tr>
+                <td>वय / Age</td>
+                <td><input type="number" name="age"></td>
+                <td>जन्म दिनांक / Birth Date</td>
+                <td><input type="date" name="birth_date"></td>
+            </tr>
+            <tr>
+                <td>जन्म स्थळ / Birth Place</td>
+                <td><input type="text" name="birth_place"></td>
+                <td>शैक्षणिक पात्रता / Edu. Qual.</td>
+                <td><input type="text" name="education"></td>
+            </tr>
+            <tr>
+                <td>PAN No.</td>
+                <td><input type="text" name="pan_no"></td>
+                <td>व्यवसाय / Occupation</td>
+                <td><input type="text" name="occupation"></td>
+            </tr>
+            <tr>
+                <td>वार्षिक उत्पन्न / Annual Income</td>
+                <td><input type="number" name="annual_income"></td>
+                <td>Employer Name & Address</td>
+                <td><textarea name="employer_details"></textarea></td>
+            </tr>
+            <tr>
+                <td>उंची / Height (cm)</td>
+                <td><input type="number" name="height"></td>
+                <td>वजन / Weight (kg)</td>
+                <td><input type="number" name="weight"></td>
+            </tr>
+            <tr>
+                <td>छाती / Chest</td>
+                <td><input type="text" name="chest"></td>
+                <td>पोट / Abdomen</td>
+                <td><input type="text" name="abdomen"></td>
+            </tr>
+            <tr>
+                <td>जन्म खूण / ID Mark</td>
+                <td colspan="3"><input type="text" name="id_mark"></td>
+            </tr>
+        </table>
+
+        <h3>Policy & Premium Details</h3>
+        <table>
+            <tr>
+                <td>Plan / Term</td>
+                <td><input type="text" name="plan_term" placeholder="e.g., Jeevan Anand / 21"></td>
+                <td>Date of Commencement (DOC)</td>
+                <td><input type="date" name="doc"></td>
+            </tr>
+            <tr>
+                <td>Premium Mode</td>
+                <td>
+                    <select name="premium_mode">
+                        <option value="">-- Select Mode --</option>
+                        <option value="Monthly">Monthly</option>
+                        <option value="Quarterly">Quarterly</option>
+                        <option value="Half-Yearly">Half-Yearly</option>
+                        <option value="Yearly">Yearly</option>
+                        <option value="Single">Single</option>
+                    </select>
+                </td>
+                <td></td> 
+                <td></td> 
+            </tr>
+        </table>
+        
+        <h3>Bank & KYC Details</h3>
+        <table>
+            <tr>
+                <td>Aadhaar Number</td>
+                <td><input type="text" name="aadhaar_no"></td>
+                <td>Email ID</td>
+                <td><input type="email" name="email_id" placeholder="example@gmail.com"></td>
+            </tr>
+            <tr>
+                <td>Bank Name</td>
+                <td><input type="text" name="bank_name"></td>
+                <td>Bank Account No.</td>
+                <td><input type="text" name="bank_account_no"></td>
+            </tr>
+            <tr>
+                <td>IFSC Code</td>
+                <td><input type="text" name="ifsc_code"></td>
+                <td></td>
+                <td></td>
+            </tr>
+            
+            <tr>
+                <td>Upload Signature</td>
+                <td colspan="3"><input type="file" name="signature" accept="image/*"></td>
+            </tr>
+        </table>
+
+        <h3>Nominee Details</h3>
+        <table>
+            <tr>
+                <td>Nominee Name</td>
+                <td colspan="3"><input type="text" name="nominee_name"></td>
+            </tr>
+            <tr>
+                <td>Relation with Nominee</td>
+                <td><input type="text" name="nominee_relation"></td>
+                <td>Nominee Age</td>
+                <td><input type="number" name="nominee_age"></td>
+            </tr>
+        </table>
+
+        <h3>Operations/Illness Details</h3>
+        <table>
+            <tr>
+                <th>S.No.</th>
+                <th>Previous Policy No.</th>
+                <th>Date</th>
+                <th>Sum Assured</th>
+                <th>Term</th>
+                <th>Mode/Amount</th>
+            </tr>
+            <tr>
+                <td><input type="text" name="op_sno"></td>
+                <td><input type="text" name="op_policy_no"></td>
+                <td><input type="date" name="op_date"></td>
+                <td><input type="number" name="op_sum_assured"></td>
+                <td><input type="text" name="op_term"></td>
+                <td><input type="text" name="op_mode"></td>
+            </tr>
+        </table>
+
+        <h3>Family History</h3>
+        <table>
+            <tr>
+                <th>Relation</th>
+                <th>Age</th>
+                <th>Death Yr/Age</th>
+                <th>Reason</th>
+            </tr>
+            <tr>
+                <td>Father</td>
+                <td><input type="number" name="father_age"></td>
+                <td><input type="text" name="father_death"></td>
+                <td><input type="text" name="father_reason"></td>
+            </tr>
+            <tr>
+                <td>Mother</td>
+                <td><input type="number" name="mother_age"></td>
+                <td><input type="text" name="mother_death"></td>
+                <td><input type="text" name="mother_reason"></td>
+            </tr>
+            <tr>
+                <td>Brother</td>
+                <td><input type="number" name="brother_age"></td>
+                <td><input type="text" name="brother_death"></td>
+                <td><input type="text" name="brother_reason"></td>
+            </tr>
+            <tr>
+                <td>Sister</td>
+                <td><input type="number" name="sister_age"></td>
+                <td><input type="text" name="sister_death"></td>
+                <td><input type="text" name="sister_reason"></td>
+            </tr>
+            <tr>
+                <td>Husband/Wife</td>
+                <td><input type="number" name="spouse_age"></td>
+                <td><input type="text" name="spouse_death"></td>
+                <td><input type="text" name="spouse_reason"></td>
+            </tr>
+            <tr>
+                <td>Children</td>
+                <td><input type="number" name="children_age"></td>
+                <td><input type="text" name="children_death"></td>
+                <td><input type="text" name="children_reason"></td>
+            </tr>
+        </table>
+
+        <h3>Medical & Pregnancy Details</h3>
+        <table>
+            <tr>
+                <td>Last Delivery Date</td>
+                <td><input type="date" name="last_delivery"></td>
+            </tr>
+            <tr>
+                <td>Operation/Caesarean/Abort Details</td>
+                <td><textarea name="operation_details"></textarea></td>
+            </tr>
+            <tr>
+                <td>Sum Assured</td>
+                <td><input type="number" name="med_sum_assured"></td>
+            </tr>
+            <tr>
+                <td>Mode</td>
+                <td><input type="text" name="med_mode"></td>
+            </tr>
+            <tr>
+                <td>Premium Rs.</td>
+                <td><input type="number" name="premium"></td>
+            </tr>
+            <tr>
+                <td>Doctor Name & Lt.</td>
+                <td><input type="text" name="doctor_name"></td>
+            </tr>
+        </table>
+
+        <br>
+        <button type="submit">Submit</button>
+    </form>
+
+</body>
+</html>

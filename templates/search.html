@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <meta charset="UTF-8">
+    <title>Search LIC Records</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+        }
+        
+        .wrap {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .card {
+            border: 1px solid #ddd;
+            padding: 16px;
+            border-radius: 10px;
+        }
+        
+        label {
+            display: block;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+        
+        input {
+            width: 100%;
+            padding: 8px;
+            box-sizing: border-box;
+        }
+        
+        .actions {
+            margin-top: 16px;
+            display: flex;
+            gap: 10px;
+        }
+        
+        button,
+        a.btn {
+            padding: 10px 14px;
+            border-radius: 8px;
+            border: 1px solid #333;
+            text-decoration: none;
+            background: #fff;
+            cursor: pointer;
+        }
+        
+        a.btn {
+            display: inline-block;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <h2>Search LIC Records</h2>
+        <div class="card">
+            <form action="/search_results" method="get">
+                <label for="folio_no">Folio No. (partial allowed)</label>
+                <input type="text" id="folio_no" name="folio_no" placeholder="e.g., F123">
+
+                <label for="policy_no">Policy No. (partial allowed)</label>
+                <input type="text" id="policy_no" name="policy_no" placeholder="e.g., P567">
+
+                <label for="full_name">Full Name (partial allowed)</label>
+                <input type="text" id="full_name" name="full_name" placeholder="e.g., Raj">
+
+                <div class="actions">
+                    <button type="submit">Search</button>
+                    <a class="btn" href="/">Add New Record</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+
+</html>

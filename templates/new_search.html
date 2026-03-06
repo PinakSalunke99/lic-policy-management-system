@@ -1,0 +1,166 @@
+
+
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Search LIC Records</title>
+    <style>
+        /* Global Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #2c3e50;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .wrap {
+            max-width: 600px;
+            margin: 40px auto;
+            background: white;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+            padding: 30px;
+        }
+        
+        /* NEW: Logo style */
+        .logo {
+            display: block;
+            margin: 0 auto 15px auto;
+            max-width: 120px;
+        }
+
+        h2 {
+            color: #2c3e50;
+            text-align: center;
+            margin-bottom: 25px;
+            padding-bottom: 15px;
+            /* UPDATED: LIC Blue */
+            border-bottom: 2px solid #1D4E9E; 
+            font-size: 28px;
+        }
+        
+        .card {
+            border: 1px solid #e0e0e0;
+            padding: 25px;
+            border-radius: 8px;
+            background: #f9f9f9;
+        }
+        
+        label {
+            display: block;
+            margin-top: 15px;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #2c3e50;
+        }
+        
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 15px;
+            transition: border 0.3s;
+            box-sizing: border-box;
+        }
+        
+        /* UPDATED: LIC Blue */
+        input:focus {
+            border-color: #1D4E9E; 
+            outline: none;
+            box-shadow: 0 0 0 2px rgba(29, 78, 158, 0.2); 
+        }
+        
+        .actions {
+            margin-top: 25px;
+            display: flex;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        
+        button, a.btn {
+            padding: 12px 20px;
+            border-radius: 5px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+            transition: all 0.3s;
+            border: none;
+            font-weight: 500;
+        }
+        
+        /* UPDATED: LIC Saffron Button */
+        button {
+            background: #FBC707;
+            color: #2c3e50;
+            flex: 1;
+        }
+        
+        /* UPDATED: Darker Saffron */
+        button:hover {
+            background: #e0b006;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        a.btn {
+            background: #ecf0f1;
+            color: #2c3e50;
+            text-align: center;
+            border: 1px solid #bdc3c7;
+        }
+        
+        a.btn:hover {
+            background: #dde4e6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        }
+        
+        @media (max-width: 600px) {
+            .wrap {
+                margin: 20px auto;
+                padding: 20px;
+            }
+            
+            .actions {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <div class="wrap">
+        <img src="LIC_Logo.jpg" alt="LIC Logo" class="logo">
+
+        <h2>Search LIC Records</h2>
+        <div class="card">
+            <form action="/search_results" method="get">
+                <label for="folio_no">Folio No. (partial allowed)</label>
+                <input type="text" id="folio_no" name="folio_no" placeholder="e.g., F123">
+
+                <label for="policy_no">Policy No. (partial allowed)</label>
+                <input type="text" id="policy_no" name="policy_no" placeholder="e.g., P567">
+
+                <label for="full_name">Full Name (partial allowed)</label>
+                <input type="text" id="full_name" name="full_name" placeholder="e.g., Raj">
+
+                <div class="actions">
+                    <button type="submit">Search</button>
+                    <a class="btn" href="/">Add New Record</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</body>
+</html>
